@@ -1,0 +1,6 @@
+numpy>=2.1.0,<3
+faster-whisper>=1.1.0,<2
+streamlink>=7.1.0,<9
+yt-dlp>=2025.1.15
+Pillow>=11.1.0,<13
+pytest>=8.3.0,<10

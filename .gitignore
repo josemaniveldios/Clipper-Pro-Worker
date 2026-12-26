@@ -1,0 +1,8 @@
+__pycache__/
+.env
+buf/
+clips/
+state/
+doctor_tmp/
+venv/
+.venv/
