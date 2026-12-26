@@ -1,47 +1,45 @@
 # Clipper Pro Worker
 
-Local GPU/CPU worker client for [Clipper Pro Studio](https://clipper-pro-studio.vercel.app).
+Compiled GPU/CPU worker binary for **Clipper Pro Studio** (`https://clipper-pro-studio.vercel.app`).
 
-## Requirements
+No Python installation or source code setup is required.
 
-- Python 3.10+
-- FFmpeg (`libx264`, `libass`) installed and available on `PATH`
+## Quick Start
 
-## Installation
+### Windows (PowerShell)
 
-```bash
-python -m venv venv
-# Linux / macOS:
-source venv/bin/activate
-# Windows PowerShell:
-# .\venv\Scripts\Activate.ps1
+Download and run the latest worker binary:
 
-pip install -r requirements.txt
+```powershell
+.\install.ps1 -Token "<YOUR_WORKER_TOKEN>"
 ```
 
-Verify your environment with:
+Or download `clipper-worker-windows-amd64.exe` directly from [Releases](https://github.com/josemaniveldios/Clipper-Pro-Worker/releases/latest) and run:
 
-```bash
-python clipper_worker.py doctor
+```powershell
+.\clipper-worker-windows-amd64.exe pair --token <YOUR_WORKER_TOKEN> --api https://clipper-pro-studio.vercel.app
+.\clipper-worker-windows-amd64.exe worker
 ```
 
-## Pairing
-
-Generate a worker token in your Clipper Pro Studio Settings, then pair this machine:
+### Linux
 
 ```bash
-python clipper_worker.py pair --token <TOKEN> --api https://clipper-pro-studio.vercel.app
+chmod +x install.sh
+./install.sh <YOUR_WORKER_TOKEN>
 ```
 
-## Running
-
-Start the worker daemon:
+Or download `clipper-worker-linux-amd64` directly from [Releases](https://github.com/josemaniveldios/Clipper-Pro-Worker/releases/latest) and run:
 
 ```bash
-python clipper_worker.py worker
+chmod +x clipper-worker-linux-amd64
+./clipper-worker-linux-amd64 pair --token <YOUR_WORKER_TOKEN> --api https://clipper-pro-studio.vercel.app
+./clipper-worker-linux-amd64 worker
 ```
 
-Or use the provided launcher scripts:
+## Diagnostics
 
-- Linux / macOS: `./start.sh`
-- Windows PowerShell: `.\start.ps1`
+Run `doctor` to verify FFmpeg and GPU/CPU environment:
+
+```bash
+./clipper-worker doctor
+```
